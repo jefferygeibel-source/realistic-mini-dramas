@@ -1,5 +1,96 @@
 # Changelog
 
+Newest first. Older entries record what changed at the time. Where the 1.3.0 entry says a rule is superseded, follow 1.3.0 and the current `PLAYBOOK.md`, not the older entry.
+
+Canonical repository: https://github.com/jefferygeibel-source/realistic-mini-dramas
+Raw playbook: https://raw.githubusercontent.com/jefferygeibel-source/realistic-mini-dramas/main/PLAYBOOK.md
+
+## 1.3.0 (2026-12-19): live Runs 1–4 — story, pacing, captions, identity, chaining, and the Muse route
+
+This release syncs the workflow to live test Runs 1–4 on 2026-12-19. It is written for a public audience: do not assume every user has unlimited VideoExpress credits, record repair time and cost if VideoExpress shows them, and treat the final identity and listening checks as the user/human gate.
+
+### Story gate and pacing
+
+- **Story gate before generation.** A mini drama needs a setup, a conflict or problem with stakes, a twist or decision, and a resolution or payoff. A revelation or tease on its own is not a complete mini drama. A short test may end on a realization line; a fuller drama should show a visible changed state or action as well as a dialogue payoff. If the story fails at the timeline gate, do not export it as finished.
+- **Dialogue duration.** Dialogue clips generate at 5–9 seconds and usually keep about 5–7 seconds after trimming. Generate about 1 second longer than the intended kept duration; do not over-lengthen a clip into a reaction hold.
+- **Shot count.** A 45-second dialogue drama is usually 7–9 shots. Fifteen shots is a separate fast-cut mode that needs much shorter lines, not the default plan for a dialogue drama.
+- **Lines.** Keep each line concise and to one idea, usually no more than about 12 words unless the duration math supports more. The minimum kept-duration floor is words ÷ 2.5 + 1.3 seconds, rounded up. That floor is a minimum, not a target, and frozen frames are not padded to reach it.
+- These pacing rules supersede the earlier fixed blind-trim arithmetic and any planning that treated very short clips as the normal dialogue unit.
+
+### Trimming and the audio gate
+
+- Do not cut dialogue merely to hit an exact total runtime.
+- **Handles:** start about 0.4–0.6 seconds before the first mouth movement or speech, and end about 0.8–1.2 seconds after the mouth closes or the last speech ends, up to 1.5 seconds for a reaction.
+- If the audio has not been verified, trim conservatively, often tail-only. Do not trim more than 0.5 seconds from the head or 1.0 seconds from the tail unless that part is clearly frozen or inactive. If mouth movement is unclear, keep the full clip or at least 90% of it. Use the waveform if it is visible.
+- The human ear is the final audio check at the timeline gate before export. Clip-by-clip audio checking is for first voice establishment, risky lines, repairs, and mouth concerns. There is no routine file-download audio analysis. If the user explicitly says to export without listening, report the audio as pending.
+
+### Naming and take tracking
+
+- Use a project prefix plus take names where practical, for example `LK-S02-01` and `LK-C01-02`. Without a prefix, `S02-01` / `C01-01` is acceptable.
+- Every new render or repair gets the next take number and numbers are never reused. That includes Fix Subtitles, Redesign, and regeneration.
+- Record source take → new take, the selected takes, and the generation ID and time if available.
+- Trimming creates a project or export version, not a new take. Do not rename the final export.
+
+### Captions and on-screen text
+
+- **Prompt wording changed.** The default video prompt now ends only with "No music." Do not mention captions, subtitles, or on-screen text in the video prompt; mentioning them appeared to prime burned-in captions. This supersedes the 1.2.0 caption wording and its immediate-regeneration rule.
+- **Evidence, not a guarantee:** in Run 1, captions appeared in 4 of 4 clips when they were mentioned in the prompt. No-mention screening then passed 2 lines at 5 seconds and 1 line at 7 seconds, and Runs 2–4 produced 12 consecutive caption-clean no-mention dialogue clips. That still does not guarantee a clean clip, so every spoken clip is checked.
+- **Text check:** scrub every spoken clip in full, or check start, middle, end, and the junction with the next clip. Also check props, paper, and signs for readable writing.
+- **Repair ladder, per shot:** right-click the clip and use **Fix Video → Fix Subtitles** once. Then review captions and other text, identity, exact dialogue, voice and lip sync, timing and motion, quality, and continuity. Accept the repair only if the captions are gone and any alteration is minor softness or smoothing.
+- Use **Redesign** once only if captions remain or the artifact is localized, and only with a materially changed prompt. If the face, voice, dialogue, or story action is damaged, skip Redesign and regenerate.
+- Record the source and new takes, repair time, cost if shown, any duration change, and the type of alteration. The agent may mark a clip visually accepted while its audio remains pending until the human listens.
+
+### Characters, portraits, and voice
+
+- The Character Bible now includes identity anchors and a voice bible.
+- **Portraits** use a clean, plain, neutral background with even, good lighting and a clear face, hair, and wardrobe, with no distracting props or other people. The scene background belongs in the shot start image, not the portrait.
+- Waist-up framing is acceptable if the face, hair, and wardrobe are clear and the legs and feet are out of frame. Do not regenerate a portrait only to force mid-chest framing unless the framing is causing a problem.
+- Portrait **Create Image** may return 1 image; shot **Create Image** may return 2. Proof of selection is the border or highlight plus **Create Video** becoming enabled; a checkmark may or may not appear.
+- Identify portraits in the picker by how they look and verify the slot order before generating.
+- Skin tone, age, hair, and wardrobe are hard identity gates. The human is the final identity judge.
+- **Voice bible:** split fixed traits from line delivery. Repeat the fixed traits exactly in every dialogue prompt — age, accent, pitch/register, timbre/texture, base pace, and natural conversational delivery with breath and pauses. Emotion and intensity vary by line. Avoid a robotic or flat synthetic tone. Descriptors cannot guarantee the same voice, so listening at the timeline is the voice gate.
+
+### Prop bible and camera continuity
+
+- For an important prop, specify one prop, its real-world scale and hand relationship, who holds it at the start and end, how it progresses through the story, and whether it must be visible in the end state. For example, a normal finger-sized brass key, or a palm-sized pocket watch held in one hand.
+- Apply a prop-scale gate at the start, middle, and end of the clip.
+- Plan camera continuity before generation: shot scale, angle, eyeline, screen direction, and transition intent. Matched continuity is the default, with subtle angle or scale shifts and the camera on the same side of the action. A motivated reverse angle is fine if the geography still matches. Avoid changing angle, scale, and background in every clip; use one clear angle change only to mask a discontinuity.
+- Keep faces visible at the start, middle, and end when possible, and scrub the middle of the clip rather than checking only its ends. Push-ins should keep the faces in frame unless the shot is an intentional prop insert, and a prop insert is not used as a chain source. Avoid prop-only extreme close-up end frames that lose the identity anchors.
+
+### Fresh start images versus chaining
+
+- A fresh generated start image with consistent portraits is the identity-safer default.
+- Chaining from the previous clip is conditional. Use it only if the previous end frame passes identity, skin tone, age, hair, wardrobe, framing and faces, lighting, hands, and prop scale and visibility.
+- **Chaining route:** right-click the clip in **My AI Videos** → **Save Last Frame**; the frame is saved to **My AI Images**. Then use **Create Video From Prompt** → **Use from Library** → **My AI Images** → select the frame → **Choose**. **Create Video** can become enabled with an empty Image Prompt. Keep **Consistent Character** ON as identity insurance unless A/B evidence shows it is causing harm.
+- Design each clip's end state so the faces and props needed for the next shot remain visible.
+- Do not use the **First Frame, Last Frame** tool for chaining, because the future last frame is not known when the clip is set up; the public gallery there may also be checked by default.
+- If identity fails, change method after the first failure when the end frame lacks identity anchors, and allow a maximum of two identity failures before switching to a fresh start. If an early chained clip is regenerated after the timeline listen, downstream clips may need re-chaining, with new take numbers.
+
+### VideoExpress facts verified in Runs 1–4
+
+- The public gallery must never be checked. Verify it is OFF before every **Create Video**.
+- Verified Realistic settings: Vertical 9:16; Image Type **Photorealistic (Cinematic)**, set first; Creative mode OFF; enhance image/video OFF; Consistent Character ON; Lipsync/Narration OFF; Advanced ON; Video Only OFF; Manual Video Length set; gallery OFF. The existing 3D/2D style routing is preserved unless later evidence contradicts it.
+- The right-click clip menu includes Play, Download, Add to Timeline, Details, Redesign, Fix Video → Fix Quality / Fix Physics / Fix Subtitles / Use v3 Model, Voice Changer, Save Last Frame, Save Audio, Organize, Delete, Create work copy, and Share.
+- A completion toast may be unlabeled. Verify completion in **My AI Videos** by tag, ID, time, and thumbnail.
+- The library tooltip duration may be inconsistent; use the player duration. A clip generated at 5 seconds may be about 4.7–5 seconds on the timeline.
+- **Save current frame** exists on the timeline Editor toolbar.
+- Export remains High / FullHD / MP4. The **My Videos** listing may show format, size, timestamp, and hosting removal information, but not dimensions, duration, or a download URL, so export metadata is only partly verified unless those details are checked separately. Exports are hosted for up to 50 days.
+
+### Reporting, checkpoints, and pauses
+
+- Report these statuses separately: pipeline complete, visually checked, caption-clean, audio-checked, and export metadata verified. Do not call a drama fully finished if any of them is unverified.
+- A checkpoint includes the selected takes, source → new take repairs, the separated statuses above, the next step, and the information needed to resume.
+- Pause only for sign-in, verification, Terms, payment, or the human timeline gate. Never ask for passwords or codes, and never accept terms or buy credits for the user.
+- Keep browser work to the tabs that are needed; an extension or debugging banner is a privacy concern, not something to ignore.
+
+### Routes, including Muse
+
+- The Muse route is now supported alongside ChatGPT and Claude/Codex.
+- New **`MUSE_PROMPT.md`** is the Muse paste prompt, with TEST and FULL modes, browser-tab privacy, usage saving, approvals, and checkpoint/resume instructions.
+- The ChatGPT setup keeps its Full access guidance.
+- No specific Muse usage or credit claims are made beyond this: limited or free Muse usage may apply, and VideoExpress credits are separate.
+- `docs/test-runs.md` records the live Run 1–4 evidence behind these changes.
+
 ## 1.2.0 (2026-12-18): live-test corrections and today's ChatGPT
 
 The app steps were checked in a small full run in the live app on 2026-12-18 (a 3D-style test, two shots, in 9:16 and 16:9, from character image to saved projects and exports). Not yet verified live with this playbook: a full-length drama and the Realistic style.
@@ -42,7 +133,7 @@ The app steps were checked in a small full run in the live app on 2026-12-18 (a 
 
 ## 1.1.0 (2026-10-23): load the playbook from GitHub
 
-- **`SYSTEM_PROMPT.md` is now a short prompt (about 2,500 characters)** that tells the AI to open the full instructions from GitHub in its browser: `https://raw.githubusercontent.com/ai-playbooks/realistic-mini-dramas/main/PLAYBOOK.md`, falling back to the github.com page. It's public, so no login is needed. Short enough that ChatGPT keeps it as text instead of turning it into a file.
+- **`SYSTEM_PROMPT.md` is now a short prompt (about 2,500 characters)** that tells the AI to open the full instructions from GitHub in its browser: `https://raw.githubusercontent.com/jefferygeibel-source/realistic-mini-dramas/main/PLAYBOOK.md`, falling back to the github.com page. It's public, so no login is needed. Short enough that ChatGPT keeps it as text instead of turning it into a file.
 - **New `PLAYBOOK.md`:** the full instruction set, moved here from the old long SYSTEM_PROMPT. Updating it on GitHub updates every user at once.
 - The prompt says which browser to use: the connected external browser if there is one, otherwise the built-in browser, both for reading GitHub and for working in VideoExpress.
 - Built-in fallback essentials, so the AI can still produce if GitHub won't load.
