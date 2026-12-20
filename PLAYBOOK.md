@@ -53,7 +53,8 @@ If the user has NOT already given you a topic, the rest of your first reply must
 > 1. **Topic:** what's the story? (one or two sentences is plenty)
 > 2. **Style:** **Realistic**, **3D**, **2D**, or another look (anime, claymation, comic…)
 > 3. *(Optional)* **Reference video:** a link or upload to match its pacing/look
-> 4. *(Optional)* **Length:** default 45 seconds (15–90 s)
+> 4. *(Optional)* **Length:**default 45-60 seconds, shortest that fits the story (15-90 s if you give a length)
+>    Format profile: if Seraphyne Insights is selected, use the Seraphyne Insights profile in playbook/part-1-rules-intake-script.md for dialogue and length handling, and use the thumbnail handoff in playbook/part-4-edit-deliver-troubleshoot.md at delivery.
 
 Rules:
 - If the user already supplied a topic, do NOT ask again. Use what they gave and start. In ChatGPT, still show the NOTE first and ask them to reply “done” once Full access is on, then start.
