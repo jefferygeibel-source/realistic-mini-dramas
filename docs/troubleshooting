@@ -1,10 +1,10 @@
 # Troubleshooting
 
-**Version:** 1.3.0 · 2026-12-19
+**Version:** 1.4.0 · 2026-12-19
 **Repo:** https://github.com/jefferygeibel-source/realistic-mini-dramas
 **Playbook the agent loads:** https://raw.githubusercontent.com/jefferygeibel-source/realistic-mini-dramas/main/PLAYBOOK.md
 
-Use this page when a run stalls, a clip fails a check, or the final report claims more than was verified. The fixes below follow the current rules from live test Runs 1–4. In particular: the story gate comes before generation, dialogue pacing is slower than a fast-cut montage, caption-related wording stays out of the video prompt, repairs follow a ladder instead of immediate regeneration, chaining is conditional, and the human timeline watch-and-listen gate comes before export.
+Use this page when a run stalls, a clip fails a check, or the final report claims more than was verified. The fixes below follow the current rules from live test Runs 1–4. In particular: the story gate and clarity test come before generation, the script gate approval comes before generation unless waived, dialogue pacing is slower than a fast-cut montage, caption-related wording stays out of the video prompt, repairs follow a ladder instead of immediate regeneration, chaining is conditional, and the human timeline watch-and-listen gate comes before export.
 
 ## First, check the route
 
@@ -31,7 +31,7 @@ Muse is a supported route alongside ChatGPT and Claude/Codex. Use `MUSE_PROMPT.m
 - Use **FULL** mode for the normal drama.
 - Keep browser work to the tabs the job needs. With the Chrome extension especially, close or avoid unrelated sensitive tabs, and treat any extension or debugging banner as a privacy reminder that browser control is active.
 - Limited or free Muse usage may apply. That usage is separate from VideoExpress credits, which are spent on generation and repairs inside VideoExpress.
-- `MUSE_PROMPT.md` covers approvals and checkpoint/resume. Routine VideoExpress steps for the project are approved; pause for sign-in, verification, terms, payment, or the human timeline gate.
+- `MUSE_PROMPT.md` covers approvals and checkpoint/resume. Routine VideoExpress steps for the project are approved; pause for sign-in, verification, terms, payment, the script gate approval, or the human timeline gate.
 
 ### Claude and Codex
 
@@ -71,9 +71,9 @@ Pause and take over the browser yourself for sign-in, verification, VideoExpress
 
 | Symptom | Fix |
 |---|---|
-| **The story is only a revelation or tease** | It fails the story gate. A complete mini drama needs setup, a conflict or problem with stakes, a twist or decision, and a resolution or payoff. Rewrite before generating more shots. A short test may end on a realization line, but a fuller drama should show a visible changed state or action plus dialogue payoff. |
-| **The assembled timeline feels unfinished** | Apply the story gate again at the timeline. If the story fails there, do not export it as finished. Add or replace the beat that supplies the decision, changed state, or payoff, using new take numbers for any new renders. |
-| **Too many shots, and every line feels rushed** | Dialogue pacing was probably treated as fast-cut. A 45-second dialogue drama is usually 7–9 shots, generating 5–9 seconds per dialogue clip and usually keeping about 5–7 seconds. Fifteen shots is a separate fast-cut mode and needs much shorter lines; use it only when that mode was requested. |
+| **The story is only a revelation or tease** | It fails the story gate. It fails the story gate. Apply the clarity test too: a first-time viewer can tell who wants what, what blocks them, and what changed by the end. A complete mini drama needs setup, a conflict or problem with stakes, a twist or decision, and a resolution or payoff. Rewrite before generating more shots. A short test may end on a realization line, but a fuller drama should show a visible changed state or action plus dialogue payoff. Do not generate until the Section 2a script gate card is approved, unless it was waived. |
+| **The assembled timeline feels unfinished** | Apply the story gate and clarity test again at the timeline. If the story fails there, do not export it as finished. Add or replace the beat that supplies the decision, changed state, or payoff, using new take numbers for any new renders. |
+| **Too many shots, and every line feels rushed** | Dialogue pacing was probably treated as fast-cut. A 45-60 second dialogue drama is usually 7-10 shots, using the shortest length in that range that fits the story, generating 5–9 seconds per dialogue clip and usually keeping about 5–7 seconds. Fifteen shots is a separate fast-cut mode and needs much shorter lines; use it only when that mode was requested. |
 | **A line does not fit its clip** | Shorten the line first: one idea, usually no more than about 12 words unless duration math supports more. The minimum kept-duration floor is words/2.5 + 1.3 seconds, rounded up. That floor is not a target. Generate about 1 second longer than the intended kept duration, without over-lengthening into a reaction hold. |
 | **Frozen padding at the head or tail** | Do not pad to reach a duration. Trim to the handles below, keep the shot at or above its duration floor, and let the total land where the dialogue needs it. Do not cut dialogue to hit an exact total. |
 
@@ -139,8 +139,8 @@ The right-click clip menu includes Play, Download, Add to Timeline, Details, Red
 
 | Symptom | Fix |
 |---|---|
-| **Dialogue is clipped at the head or tail** | The trim was too aggressive for unverified audio. Restore handles: start about 0.4–0.6 seconds before the first mouth movement or speech, and end about 0.8–1.2 seconds after the mouth closes or speech ends, up to 1.5 seconds for a reaction. Use the waveform if visible. |
-| **Agent trims by a fixed amount without checking the clip** | Stop that. If audio is unverified, trim conservatively, often tail-only. Do not trim more than 0.5 seconds from the head or 1.0 seconds from the tail unless that part is clearly frozen or inactive. If mouth movement is unclear, keep the full clip or at least 90% of it. |
+| **Dialogue is clipped at the head or tail** | The trim was too aggressive for unverified audio. Restore handles: start about 0.4–0.6 seconds before the first mouth movement or speech, and end about 0.8–1.2 seconds after the mouth closes or speech ends, up to 1.5 seconds for a reaction. Use the waveform if visible. If any dialogue gets clipped, restore that clip's handles and trim again more conservatively. |
+| **Agent trims by a fixed amount without checking the clip** | Stop that. If audio is unverified, trim conservatively, often tail-only. Do not trim more than 0.5 seconds from the head or 0.5 seconds from the tail unless that part is clearly frozen or inactive. If mouth movement is unclear, keep the full clip or at least 90% of it. |
 | **Dead air remains, but the words are safe** | Tighten only clearly frozen or inactive head/tail material within the conservative limits, then Auto Align Clips and play the timeline at the human gate. Safe dialogue with a little air is better than a clipped word. Do not chase an exact total runtime by cutting speech. |
 | **Final video exported without a listen** | If the human explicitly said to export without listening, the report must say audio pending. Otherwise, pause for the timeline watch-and-listen gate before export. The human ear is the final audio check; there is no routine file-download audio analysis step. |
 | **Only one line sounds wrong** | That is a risky-line case: review that clip's audio, and the first voice-establishment clip or any repair or mouth-concern clip as needed. Regenerate the damaged line as a new take if exact dialogue, voice, or lip sync fails, then re-check its junction on the timeline. |
@@ -155,15 +155,15 @@ The right-click clip menu includes Play, Download, Add to Timeline, Details, Red
 | **Export listing has no dimensions, duration, or download URL** | That can be a limit of the listing, not proof the export failed. My Videos may show format, size, timestamp, and hosting removal but not dimensions, duration, or a download URL. Report export metadata as partly verified unless those items were separately checked. Do not invent a download link or claim dimensions were verified from a listing that does not show them. |
 | **Report says "finished" but something was not checked** | Split the status: pipeline complete, visually checked, caption-clean, audio-checked, and export metadata verified are separate claims. If any is unverified — including audio pending after an export-without-listen instruction, or a story that failed at the timeline gate — it is not fully finished. |
 | **Take numbers repeat or repairs are untraceable** | Restore the ledger. Preferred form is a project prefix plus take, such as LK-S02-01 or LK-C01-02; without a prefix, S02-01 or C01-01 is acceptable. Every new render or repair, including Fix Subtitles, Redesign, and regeneration, gets the next take number and never reuses one. Record source take → new take, selected takes, and generation ID/time if available. Trimming creates a project/export version, not a new take, and the final is not renamed to hide the history. |
-| **Chat stopped partway, or a new chat** | Paste the last checkpoint and say: "Resume this production from the checkpoint." A usable checkpoint includes selected takes, source → new repairs, separated statuses, next step, and resume information. The agent checks My AI Videos, saved projects, and My Videos before generating anything again, so finished work is not paid for twice. |
-| **Agent starts auditing or asking approval for routine steps** | Reply: "No audits or routine approvals. Follow the playbook and continue production; pause only for sign-in, verification, terms, payment, or my timeline gate." If it persists, start a fresh chat with the current prompt; an older version may still be in context. Platform or VideoExpress confirmations are different: do that one action yourself and hand back. |
+| **Chat stopped partway, or a new chat** | Paste the last checkpoint and say: "Resume this production from the checkpoint." A usable checkpoint includes story gate, script gate, Series/episode and the Series Bible and continuity log if this is a series, selected takes, source → new repairs, separated statuses, next step, and resume information. The agent checks My AI Videos, saved projects, and My Videos before generating anything again, so finished work is not paid for twice. |
+| **Agent starts auditing or asking approval for routine steps** | Reply: "No audits or routine approvals. Follow the playbook and continue production; pause only for sign-in, verification, terms, payment, my script gate approval, or my timeline gate." If it persists, start a fresh chat with the current prompt; an older version may still be in context. Platform or VideoExpress confirmations are different: do that one action yourself and hand back. |
 | **Agent wants to run code, a terminal, or a script** | It is using an old version or the wrong route. Reading the playbook or a checkpoint you supplied is fine; running anything is not. Paste the current prompt in a new browser-capable chat, or use `MUSE_PROMPT.md` for Muse. |
 
 ## A short pre-export check
 
 Before export, confirm each item separately and keep any unchecked item visible in the report:
 
-1. Story gate passes on the timeline: setup, conflict with stakes, twist or decision, resolution or payoff.
+1. 1. Story gate and clarity test pass on the timeline: setup, conflict with stakes, twist or decision, resolution or payoff, and a first-time viewer can tell who wants what, what blocks them, and what changed by the end. Script gate was approved or waived, and if this is a series, the Series Bible and continuity log are updated.
 2. Selected takes are listed, with source → new records for every repair.
 3. Every spoken clip was text-checked, including props, paper, and signs.
 4. Identity, skin tone, age, hair, and wardrobe pass, with the human as final identity judge.
