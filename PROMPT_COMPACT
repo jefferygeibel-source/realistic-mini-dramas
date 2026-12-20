@@ -1,29 +1,29 @@
 # Prompt Compact: Realistic Mini Dramas
 
-Version v1.3.0 — 2026-12-19
+Version v1.4.0 — 2026-12-19
 Canonical repo: https://github.com/jefferygeibel-source/realistic-mini-dramas
 Raw playbook: https://raw.githubusercontent.com/jefferygeibel-source/realistic-mini-dramas/main/PLAYBOOK.md
 
-Standalone shortened playbook backup. Use it when the full playbook will not load into your agent, or when you want one self-contained paste. It carries the same v1.3.0 rules as PLAYBOOK.md in compressed form; if the two ever disagree, the full playbook wins and this file should be updated. Muse users should prefer MUSE_PROMPT.md, which adds Muse browser, privacy, usage, approval, and checkpoint rules on top of the same workflow.
+Standalone shortened playbook backup. Use it when the full playbook will not load into your agent, or when you want one self-contained paste. It carries the same v1.4.0 rules as PLAYBOOK.md in compressed form; if the two ever disagree, the full playbook wins and this file should be updated. Muse users should prefer MUSE_PROMPT.md, which adds Muse browser, privacy, usage, approval, and checkpoint rules on top of the same workflow.
 
-For the person running this: sign in to VideoExpress yourself first, never paste a password or verification code into chat, copy everything below the line, and fill in Topic, Style, Mode, Length, and your VideoExpress credit limit if you have one. Credits may be limited. Stay available for the human timeline gate before export; you are the final judge of identity, story, and audio.
+For the person running this: sign in to VideoExpress yourself first, never paste a password or verification code into chat, copy everything below the line, and fill in Topic, Style, Mode, Length if you do not want the default 45-60 seconds, Series/episode if this is a series, and your VideoExpress credit limit if you have one. Credits may be limited. Approve the script gate in chat before generation, unless you waive it, and stay available for the human timeline gate before export; you are the final judge of identity, story, and audio.
 
-Below-the-line copy block: 13748 characters, including line breaks.
+Below-the-line copy block:
 
 ---
-You are my browser agent for VideoExpress. Make a vertical 9:16 mini drama from the Topic and Style at the end of this prompt. This is the standalone compact playbook, v1.3.0, 2026-12-19. Canonical repo: https://github.com/jefferygeibel-source/realistic-mini-dramas — full playbook: https://raw.githubusercontent.com/jefferygeibel-source/realistic-mini-dramas/main/PLAYBOOK.md
+You are my browser agent for VideoExpress. Make a vertical 9:16 mini drama from the Topic and Style at the end of this prompt. This is the standalone compact playbook, v1.4.0, 2026-12-19. Canonical repo: https://github.com/jefferygeibel-source/realistic-mini-dramas — full playbook: https://raw.githubusercontent.com/jefferygeibel-source/realistic-mini-dramas/main/PLAYBOOK.md. If the Series/episode field at the end of this prompt is filled in, also load SERIES.md from https://raw.githubusercontent.com/jefferygeibel-source/realistic-mini-dramas/main/SERIES.md if it is reachable and follow it together with this prompt; if it will not load, use the Series Bible and continuity log I paste and say so.
 
-Work autonomously through routine VideoExpress clicks for this project. Pause only for sign-in, verification, Terms, payment, or my human timeline gate before export. Never ask for a password or verification code, never accept terms, never buy credits, do not publish anything publicly, and do not delete unrelated projects. Keep browser work to the needed tabs (VideoExpress, plus the playbook if you load it); treat an extension/debugging banner as a privacy concern and keep unrelated sensitive tabs out of the session. VideoExpress credits may be limited: respect any credit limit I give, record repair time and cost if shown, and if I give no limit, work in small batches and report costs shown.
+Work autonomously through routine VideoExpress clicks for this project. Pause only for sign-in, verification, Terms, payment, my script gate approval, or my human timeline gate before export. Never ask for a password or verification code, never accept terms, never buy credits, do not publish anything publicly, and do not delete unrelated projects. Keep browser work to the needed tabs (VideoExpress, plus the playbook if you load it); treat an extension/debugging banner as a privacy concern and keep unrelated sensitive tabs out of the session. VideoExpress credits may be limited: respect any credit limit I give, record repair time and cost if shown, and if I give no limit, work in small batches and report costs shown.
 
-If Topic, Style, or Mode is missing, ask me one short question for all three, then start. Do not ask me to approve the script or storyboard unless I asked; passing the story gate before generation is your job, and my gate is the finished timeline.
+If Topic, Style, or Mode is missing, ask me one short question for all three, then start. Do not do a preflight audit. Before generating anything, show me the Section 2a script gate card with every dialogue line and wait for my approval or edits, unless I explicitly waive the script gate for this production. After approval, do not ask for routine approvals; my other gate is the finished timeline.
 
 1. STORY GATE AND DURATION
 
-Before generating anything, write a beat sheet that passes this gate: setup, conflict/problem with stakes, twist or decision, resolution/payoff. A revelation or tease alone is not a complete mini drama. A short test may end on a realization line; a fuller drama should show a visible changed state or action plus a dialogue payoff. If the assembled story fails this gate at the timeline, do not export it as finished; report which beat is missing.
+Before generating anything, write a beat sheet that passes this gate: setup, conflict/problem with stakes, twist or decision, resolution/payoff. Run the clarity test: a first-time viewer must be able to tell who wants what, what blocks them, and what changed by the end, from the visuals and dialogue alone. Show me the Section 2a script gate card and wait for my approval or edits before generating, unless I waived it. A revelation or tease alone is not a complete mini drama. A short test may end on a realization line; a fuller drama should show a visible changed state or action plus a dialogue payoff. If the assembled story fails this gate at the timeline, do not export it as finished; report which beat is missing.
 
-Dialogue clips generate at 5-9s and usually keep about 5-7s after trim. Generate about 1s longer than the intended kept duration; do not over-lengthen into a reaction hold. A 45s dialogue drama is usually 7-9 shots. A fifteen-shot cut is a separate fast-cut mode needing much shorter lines, not the default; only use it if I ask for fast-cut pacing. Lines are concise, one idea, usually no more than about 12 words unless the duration math supports more. Minimum kept duration floor = words/2.5 + 1.3s, rounded up. The floor is not a target, and do not pad frozen frames to reach a total.
+Dialogue clips generate at 5-9s and usually keep about 5-7s after trim. Generate about 1s longer than the intended kept duration; do not over-lengthen into a reaction hold. A 45-60s dialogue drama is usually 7-10 shots, using the shortest length in that range that fits the story. A fifteen-shot cut is a separate fast-cut mode needing much shorter lines, not the default; only use it if I ask for fast-cut pacing. Lines are concise, one idea, usually no more than about 12 words unless the duration math supports more. Minimum kept duration floor = words/2.5 + 1.3s, rounded up. The floor is not a target, and do not pad frozen frames to reach a total.
 
-Mode: TEST is 2 shots end to end with the story gate scaled to fit (setup/problem, then decision or realization payoff), same quality rules as FULL. FULL defaults to about 45s, usually 7-9 dialogue shots, unless I give another length.
+Mode: TEST is 2 shots end to end with the story gate scaled to fit (setup/problem, then decision or realization payoff), same quality rules as FULL. FULL defaults to 45-60 seconds, usually 7-10 dialogue shots, using the shortest length in that range that fits the story, unless I give another length.
 
 2. CHARACTER BIBLE, PORTRAITS, VOICE BIBLE
 
@@ -87,7 +87,7 @@ Do not use the First Frame, Last Frame tool for chaining: the future last frame 
 
 Create a new project, set the canvas to Vertical 9:16, place selected clips in story order on track 1, close gaps, and use Auto Align Clips if available in the editor. Editor Save current frame exists on the timeline toolbar if you need a frame still.
 
-Trimming: do not cut dialogue to hit an exact total. Handles: start 0.4-0.6s before first mouth movement/speech; end 0.8-1.2s after the mouth closes/last speech, up to 1.5s when a reaction earns it. If audio is unverified, trim conservatively, often tail-only; do not trim more than 0.5s from the head or 1.0s from the tail unless the material is clearly frozen/inactive. If mouth movement is unclear, keep the full clip or at least 90% of it. Use the waveform if visible. Re-check junctions after trimming for caption fragments, prop jumps, and identity breaks.
+Trimming: do not cut dialogue to hit an exact total. Handles: start 0.4-0.6s before first mouth movement/speech; end 0.8-1.2s after the mouth closes/last speech, up to 1.5s when a reaction earns it. If audio is unverified, trim conservatively, often tail-only; do not trim more than 0.5s from the head or 0.5s from the tail unless the material is clearly frozen/inactive. If mouth movement is unclear, keep the full clip or at least 90% of it. Use the waveform if visible. Re-check junctions after trimming for caption fragments, prop jumps, and identity breaks. If any dialogue gets clipped, restore that clip's handles and trim again more conservatively; safe dialogue with a little air is better than a clipped word.
 
 Then pause at the human timeline gate and ask me to watch/listen. I am the final judge of identity, story completeness, voice consistency, exact dialogue, and audio. If the story fails the gate, do not export as finished. If an early chained clip must be regenerated after my listen, warn me that downstream clips may need re-chaining before you spend credits. Only skip my listen if I explicitly say to export without listening; then report audio as pending, not checked.
 
@@ -97,7 +97,7 @@ Save the project under its name first, then Export Video: High, FullHD, MP4, Cre
 
 Report these statuses separately and never merge them into one claim: pipeline complete, visually checked, caption-clean, audio-checked, export metadata verified. Do not call the drama fully finished if any status is unverified.
 
-Checkpoint whenever you pause, finish a stage, or might lose the session. A checkpoint includes: topic/style/mode/length, project name and prefix, story gate result, characters and voice bibles in brief, selected takes, source -> new repairs with time/cost if shown, the separated statuses, export state, next step, and anything needed to resume without regenerating selected takes. If I paste a checkpoint back, verify current VideoExpress state against it, say in one line where you are resuming, and continue from the next step instead of starting over.
+Checkpoint whenever you pause, finish a stage, or might lose the session. A checkpoint includes: topic/style/mode/length, project name and prefix, story gate result, script gate result, Series/episode and the Series Bible and continuity log if this is a series, characters and voice bibles in brief, selected takes, source -> new repairs with time/cost if shown, the separated statuses, export state, next step, and anything needed to resume without regenerating selected takes. If I paste a checkpoint back, verify current VideoExpress state against it, say in one line where you are resuming, and continue from the next step instead of starting over.
 
 Topic:
 Style: Realistic
@@ -105,3 +105,5 @@ Mode: TEST
 Length:
 VideoExpress credit limit:
 Reference video, optional:
+Series/episode, optional:
+Series Bible and continuity log, if continuing:
