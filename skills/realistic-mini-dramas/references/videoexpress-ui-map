@@ -1,6 +1,6 @@
 # VideoExpress UI Map
 
-**Realistic Mini Dramas v1.3.0 — 2026-12-19**
+**Realistic Mini Dramas v1.4.0 — 2026-12-19**
 
 Canonical repository: https://github.com/jefferygeibel-source/realistic-mini-dramas
 
@@ -123,7 +123,7 @@ Do **not** use the **First Frame, Last Frame** tool to chain shots. The future l
 - Create the project with **New** (≡ menu) and set the canvas to **Vertical 9:16**.
 - Place the selected takes in order on **track 1** and use **Auto Align Clips** to close the layout up before trimming.
 - Timeline clips may measure about **4.7–5s for a 5-second generation**. Small differences between generation length, library tooltip, and timeline length are normal; the player duration is the one to trust.
-- Trim dead air with **Cut + Delete** or by dragging clip edges, using the handles and conservative limits in [fast-pacing-and-trim.md](fast-pacing-and-trim.md). Use the waveform if one is visible. Close gaps after cutting.
+- Trim dead air with **Cut + Delete** or by dragging clip edges, using the handles and conservative limits in [fast-pacing-and-trim.md](fast-pacing-and-trim.md). Use the waveform if one is visible. Close gaps after cutting. If any dialogue gets clipped, restore that clip's handles and trim again more conservatively.
 - **Save current frame** exists on the timeline toolbar. It is an editor tool; it is not the chaining route. Chaining goes through **Save Last Frame** in **My AI Videos** as described above.
 - **Save** names the project. Save before exporting so the project and its version are identifiable in the checkpoint. Trimming creates a project/export version, not a new take.
 
@@ -146,4 +146,4 @@ Keep these separate in every checkpoint and final report:
 | Audio-checked | The human listened at the timeline gate. Repairs may be visually accepted with audio pending until then. |
 | Export metadata verified | Only what the **My Videos** listing actually shows, unless separately checked. |
 
-Pause and hand control to the user only for sign-in, verification, Terms, payment, or the human timeline gate. Never ask for passwords or codes, never accept terms, and never buy credits. Keep browser work to the tabs the job needs; an extension or debugging banner is a privacy concern, so do not expose unrelated tabs in screenshots or shares.
+Pause and hand control to the user only for sign-in, verification, Terms, payment, the script gate approval, or the human timeline gate. Never ask for passwords or codes, never accept terms, and never buy credits. Keep browser work to the tabs the job needs; an extension or debugging banner is a privacy concern, so do not expose unrelated tabs in screenshots or shares.
