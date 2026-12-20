@@ -1,11 +1,11 @@
 ---
 name: realistic-mini-dramas
-description: Produce a vertical 9:16 mini drama in VideoExpress with a browser agent, from topic and style through character portraits, shot generation, caption and identity checks, timeline trim, a human timeline gate, and a FullHD MP4 export. Use for Realistic, 3D, 2D, or other styled VideoExpress mini dramas.
+description: Produce a vertical 9:16 mini drama in VideoExpress with a browser agent, from topic and style through story and script gate approval, character portraits, shot generation, caption and identity checks, timeline trim, a human timeline gate, and a FullHD MP4 export. Use for Realistic, 3D, 2D, or other styled VideoExpress mini dramas.
 ---
 
 # Realistic Mini Dramas
 
-**Version:** v1.3.0 — 2026-12-19
+**Version:** v1.4.0 — 2026-12-19
 
 **Canonical repository:** https://github.com/jefferygeibel-source/realistic-mini-dramas
 
@@ -15,6 +15,7 @@ This skill is the compact operating version of the playbook. Read the two refere
 
 - [VideoExpress UI map](references/videoexpress-ui-map.md) — verified controls, settings, menus, routes, warnings, and export listing behavior.
 - [Fast pacing and trim](references/fast-pacing-and-trim.md) — duration math, a worked dialogue-default example, trim handles, caption checks, repairs, and the timeline gate.
+- [Series productions](../../SERIES.md) — read this too when the user gives a Series/episode or asks for a multi-episode series.
 
 The rules below incorporate live test Runs 1–4 on 2026-12-19. Where an older habit conflicts with this version, this version controls.
 
@@ -24,14 +25,13 @@ The same production workflow can be driven through:
 
 - **ChatGPT** — retain the Full access guidance in `CHATGPT_SETUP.md`: on desktop, set **Settings → General → Permissions → Full access** and choose Full access in the chat's permissions menu before expecting browser automation to start; pick **Work** where Chat and Work are separate. On the web, the cloud browser has its own session, so the user may need to sign in to VideoExpress inside it.
 - **Claude / Codex** — Claude in Chrome or the Claude desktop app's built-in browser, or Codex with browser control following the playbook.
-- **Muse** — use `MUSE_PROMPT.md`, the Muse paste prompt. It defines **TEST** and **FULL** modes, browser-tab privacy, usage saving, approvals, and checkpoint/resume. Limited or free Muse usage may apply; VideoExpress credits are separate. Do not state more specific Muse usage or credit terms than that.
-
+- **Muse** — use `MUSE_PROMPT.md`, the Muse paste prompt. It defines **TEST** and **FULL** modes, browser-tab privacy, usage saving, approvals, and checkpoint/resume. Limited or free Muse usage may apply; VideoExpress credits are separate. Do not run a preflight audit. Before generating anything, show the user the Section 2a script gate card with every dialogue line and wait for their approval or edits, unless they explicitly waive the script gate for this production. After approval, do not ask for routine approvals.
 A route prompt controls browser use and approvals for that route. This skill and the playbook control story, generation, editing, and export. If Topic, Style, or Mode is missing, ask one short question for the missing items, then start. Do not run a preflight audit and do not ask the user to approve the script or storyboard unless they asked for that.
 
 ## Non-negotiables
 
-1. **Story before generation.** Every drama needs a setup, a conflict or problem with stakes, a twist or decision, and a resolution or payoff. A revelation or tease alone is not a complete mini drama.
-2. **Dialogue pacing is measured, not guessed.** Dialogue clips generate at 5–9 seconds and usually keep about 5–7 seconds after trim. A 45-second dialogue drama is usually 7–9 shots. Fifteen shots is a separate, explicitly chosen fast-cut mode with much shorter lines.
+1. **Story before generation.** Every drama needs a setup, a conflict or problem with stakes, a twist or decision, and a resolution or payoff. It must pass the clarity test: a first-time viewer can tell who wants what, what blocks them, and what changed by the end, from the visuals and dialogue alone. Before generating anything, show the user the Section 2a script gate card and wait for approval or edits, unless they waived it. A revelation or tease alone is not a complete mini drama.
+2. **Dialogue pacing is measured, not guessed.** Dialogue clips generate at 5–9 seconds and usually keep about 5–7 seconds after trim.A 45-60 second dialogue drama is usually 7-10 shots, using the shortest length in that range that fits the story. Fifteen shots is a separate, explicitly chosen fast-cut mode with much shorter lines.
 3. **Never cut dialogue to hit an exact total.** Keep natural handles around speech and let the finished length land near the target.
 4. **The video prompt ends with only `No music.`** Do not mention captions, subtitles, or on-screen text anywhere in a video prompt; mentioning them appeared to prime burned-in captions in live tests.
 5. **Public gallery OFF, always.** Verify it is off before every **Create Video**. It must never be checked, including in tools where it may be checked by default.
@@ -41,11 +41,11 @@ A route prompt controls browser use and approvals for that route. This skill and
 9. **Check every spoken clip for burned-in text**, including readable writing on props, paper, and signs, and repair through the ladder in the pacing reference.
 10. **The human ear is the final audio check** at the timeline gate before export. Report pipeline, visual, caption, audio, and export-metadata status separately; never call a run fully finished while any of them is unverified.
 11. **Credits are the user's.** Do not assume unlimited VideoExpress credits. Record repair time and cost when the UI shows them. Never ask for passwords or codes, accept terms, or buy credits.
-12. **Pause only when necessary:** sign-in, verification, Terms, payment, or the human timeline gate.
+12. **Pause only when necessary:** sign-in, verification, Terms, payment, the script gate approval, or the human timeline gate.
 
 ## 1. Intake and story gate
 
-Collect Topic, Style, Mode or target length, and an optional reference video. The default full drama is about 45 seconds. A short test may end on a realization line, but a fuller drama should show a visible changed state or action plus a dialogue payoff.
+Collect Topic, Style, Mode or target length, a Series/episode if this is a series, and an optional reference video. The default full drama is 45-60 seconds, using the shortest length in that range that fits the story. A short test may end on a realization line, but a fuller drama should show a visible changed state or action plus a dialogue payoff.
 
 Before generating anything, write the story in four beats and check that each is present:
 
@@ -56,7 +56,7 @@ Before generating anything, write the story in four beats and check that each is
 | Twist or decision | What new fact changes the meaning, or what choice does a character make under pressure? |
 | Resolution / payoff | What visibly changes, and what line lands the payoff? |
 
-Open on the hook or problem rather than on exposition. If the fourth beat is only a revelation, a tease, or a promise that something will happen later, rewrite before spending credits. The same gate applies at the end: if the assembled timeline fails the story gate, do not export it as finished. Report the failure at the timeline gate and let the user decide whether to repair, add, or replace shots.
+Open on the hook or problem rather than on exposition. If the fourth beat is only a revelation, a tease, or a promise that something will happen later, rewrite before spending credits. The same gate applies at the end: if the assembled timeline fails the story gate, do not export it as finished. Report the failure at the timeline gate and let the user decide whether to repair, add, or replace shots. Before spending credits, also run the clarity test: a first-time viewer must be able to tell who wants what, what blocks them, and what changed by the end, from the visuals and dialogue alone. If it fails, rewrite the beat causing the confusion instead of adding exposition. Then show the user the Section 2a script gate card and wait for approval or edits before generating, unless they waived it.
 
 ## 2. Duration plan
 
@@ -66,9 +66,9 @@ Plan shots from the dialogue, not from a fixed shot count.
 - Minimum kept duration floor = `words / 2.5 + 1.3s`, rounded up. The floor is a minimum, not a target. Do not pad frozen frames to reach it; if the performance finishes sooner and cleanly, the story beat may need a stronger action or reaction, not dead air.
 - Generate about 1 second longer than the intended kept duration so there is something to trim. Do not over-lengthen into a reaction hold.
 - Dialogue generation is 5–9 seconds; the usual kept result is about 5–7 seconds.
-- At that pace, 45 seconds of dialogue is usually 7–9 shots. A fifteen-shot cut is fast-cut mode: it needs much shorter lines and must be chosen deliberately, not assumed.
+- At that pace, 45-60 seconds of dialogue is usually 7-10 shots, using the shortest length in that range that fits the story. A fifteen-shot cut is fast-cut mode: it needs much shorter lines and must be chosen deliberately, not assumed.
 
-See [Fast pacing and trim](references/fast-pacing-and-trim.md) for the word-count table and a worked 45-second, eight-shot example.
+See [Fast pacing and trim](references/fast-pacing-and-trim.md) for the word-count table and a worked dialogue-default example.
 
 ## 3. Character, voice, prop, and camera bibles
 
@@ -206,7 +206,7 @@ Each step produces a new take number. Record source take → new take, time, cos
 1. Create the editor project with **New** (≡ menu) and set the canvas to **Vertical 9:16**.
 2. Place the selected takes in order on track 1 and use **Auto Align Clips**.
 3. Trim dead air per clip using the handles in the pacing reference: start 0.4–0.6s before the first mouth movement or speech; end 0.8–1.2s after the mouth closes or the last speech, up to 1.5s for a reaction.
-4. If audio is unverified, trim conservatively — often tail-only. Do not trim more than 0.5s from the head or 1.0s from the tail unless the material is clearly frozen or inactive. If mouth movement is unclear, keep the full clip or at least 90% of it. Use the waveform if one is visible.
+4. If audio is unverified, trim conservatively — often tail-only. Do not trim more than 0.5s from the head or 0.5s from the tail unless the material is clearly frozen or inactive. If mouth movement is unclear, keep the full clip or at least 90% of it. Use the waveform if one is visible. If any dialogue gets clipped, restore that clip's handles and trim again more conservatively.
 5. Close the gaps after cutting. Note that timeline clips may measure about 4.7–5s for a 5-second generation, and the library tooltip duration may be inconsistent — trust the player duration.
 
 Do not download files for routine audio analysis. Clip-by-clip audio attention is reserved for first voice establishment, risky lines, repairs, and mouth concerns. Everything else waits for the timeline listen.
@@ -234,6 +234,6 @@ A completion toast may be unlabeled; verify finished renders in **My AI Videos**
 
 ## Checkpoints and browser conduct
 
-Post a short checkpoint after characters are ready, at least every five generated shots, after timeline assembly and trim, and at export. A checkpoint includes: topic, style, mode, stage, project name and version, characters ready, selected takes, source → new take repairs, the five statuses above, shots completed and remaining, export status, next step, and anything needed to resume. If the user pastes a checkpoint into a new session, check the current VideoExpress state against it, say in one line where you are resuming, and continue from the next step instead of starting over.
+Post a short checkpoint after characters are ready, at least every five generated shots, after timeline assembly and trim, and at export. A checkpoint includes: topic, style, mode, Series/episode and the Series Bible and continuity log if this is a series, story gate, script gate, stage, project name and version, characters ready, selected takes, source → new take repairs, the five statuses above, shots completed and remaining, export status, next step, and anything needed to resume. If the user pastes a checkpoint into a new session, check the current VideoExpress state against it, say in one line where you are resuming, and continue from the next step instead of starting over.
 
-Keep browser work to the tabs the job needs. An extension or debugging banner is a privacy concern: do not expose unrelated tabs, and do not share screenshots that show them. Routine VideoExpress clicks for the approved project do not need per-step approval. Pause and hand control to the user only for sign-in, verification, Terms, payment, or the human timeline gate. Never ask for a password or verification code, never accept terms, never buy credits, never publish to the public gallery, and never delete unrelated projects.
+Keep browser work to the tabs the job needs. An extension or debugging banner is a privacy concern: do not expose unrelated tabs, and do not share screenshots that show them. After the script gate approval or waiver, routine VideoExpress clicks for the approved project do not need per-step approval. Pause and hand control to the user only for sign-in, verification, Terms, payment, the script gate approval, or the human timeline gate. Never ask for a password or verification code, never accept terms, never buy credits, never publish to the public gallery, and never delete unrelated projects.
