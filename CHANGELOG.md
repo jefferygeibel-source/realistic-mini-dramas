@@ -13,6 +13,7 @@ Raw playbook: https://raw.githubusercontent.com/jefferygeibel-source/realistic-m
 - **Default length.** The default full drama is now 45-60 seconds, using the shortest length in that range that fits the story, usually 7-10 dialogue shots.
 - **Trim fix.** If audio is unverified, do not trim more than 0.5s from the head or 0.5s from the tail unless that part is clearly frozen or inactive. If any dialogue gets clipped, restore that clip's handles and trim again more conservatively.
 - **Checkpoints and pauses.** Checkpoints include story gate, script gate, and Series/episode with the Series Bible and continuity log if this is a series. Pause only for sign-in, verification, Terms, payment, the script gate approval, or the human timeline gate.
+- Added the Seraphyne Insights format profile and the export-only thumbnail frame and prompt handoff. Aligned default-length wording, permanent series portraits, and episode naming.
 
 ## 1.3.0 (2026-12-19): live Runs 1–4 — story, pacing, captions, identity, chaining, and the Muse route
 
