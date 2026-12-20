@@ -106,9 +106,22 @@ Do not call the video fully finished if any part is unverified, the story gate f
 > **Selected takes:** [LK-S01-01, LK-S02-03, …] · **Repairs:** [source → new, with repair time/cost if shown, or none]
 > **Checks:** story gate [passed/failed/pending] · visually checked [yes/no] · caption-clean [yes/no] · audio [checked by human listen / pending]
 > **Trim:** [handles verified at gate / conservative trims, audio pending] · no gaps
+> [Only if the user elected export: **Thumbnail frame:** take ID and timestamp paused for user Copy image]
 > [Only if something went wrong: one line, e.g. "S09 failed twice and was dropped; the story gate still passes."]
 
 Report only what you actually saw on screen: never write a download link, duration, dimension or shot count you did not see. If export was done on the user's explicit instruction without a listen, say **audio pending** in the delivery itself, not as a footnote. If anything is unfinished, add the resume block (Section 2d).
+
+**Thumbnail frame and prompt handoff**
+- Do this only if the user elects to export the video. It is the last task in the workflow, after export, and part of the final delivery message in this section. If the user does not elect to export, or says to skip the thumbnail, do not do this step.
+- A candidate frame may be noted during final review, but the copy action and prompt handoff happen last.
+- For a mini drama, select one good clean frame from a selected clip showing the chosen outfit and the setting, such as office, bedroom, or kitchen, clear and waist-up by default. When the scene calls for it, use a natural standing or walking frame outdoors, such as a park, or a sitting frame, such as a coffee shop, instead of forcing waist-up.
+- For Seraphyne Insights, select a clear waist-up or chest-up frame with direct eye contact, the chosen outfit and background visible, a natural mouth position, and room for poster text.
+- Avoid captions, readable text, motion blur, and awkward mid-blink or mid-word faces. Faces must be unobstructed, and the emotion should match the approved hook text.
+- Pause the editor or player on that frame and name the source take and time in the final delivery report.
+- The automated producer cannot copy the frame to the user's clipboard. The browser native right-click menu, with Save image as, Copy image, and Inspect, is outside page automation. Direct click, blind offset click, and keyboard navigation were tested on 2026-12-20 and failed, and there is no clipboard-only permission to grant. Do not retry those routes and do not claim the frame is on the user's clipboard.
+- The user right-clicks the paused frame, chooses Copy image, then uses Ctrl+V to paste it into a thumbnail tool or chat. Warn the user to paste the image before copying anything else, because copying the prompt text first will overwrite the copied image.
+- After the frame is paused and named, provide the thumbnail prompt in the final delivery message, below the status report, for the user to copy and paste into the thumbnail tool. Use the approved hook text exactly. Template: Use the pasted image as the reference for identity, outfit, and setting. Create a vertical 9:16 poster thumbnail. Keep the same person or people and do not change faces. Add only this exact text: "[HOOK TEXT]". Make the text large, bold, and readable on a phone without covering faces. No extra text, people, or watermark. For Seraphyne Insights, add direct eye contact and gold and white lettering.
+- This browser frame grab is separate from the in-app routes, My AI Videos Save Last Frame for chaining and editor Save current frame. Do not substitute those routes for the thumbnail handoff without user approval.
 
 ## 9. IF SOMETHING GOES WRONG (fix it and keep going)
 
