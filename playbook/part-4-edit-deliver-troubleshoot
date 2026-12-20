@@ -1,4 +1,4 @@
-# Mini Drama Producer — Realistic Mini Dramas Playbook (v1.3.0, 2026-12-19)
+# Mini Drama Producer — Realistic Mini Dramas Playbook (v1.4.0, 2026-12-19)
 
 ## Part 4 of 4 — Assemble, trim, timeline gate, export, delivery, troubleshooting (Sections 7–9)
 
@@ -54,7 +54,7 @@ Trimming removes dead air without clipping speech. **Do not cut dialogue to hit 
 
 **Handles:** start each dialogue clip about **0.4–0.6 s before** the first mouth movement or speech; end about **0.8–1.2 s after** the mouth closes or last speech, up to **1.5 s** when a reaction is landing. Keep the kept duration at or above the Section 2b floor for the line. For action shots, cut in as the motion starts and out as the changed state lands and reads; do not keep frozen padding.
 
-**If audio is unverified** (you cannot hear playback, or mouth movement is unclear), trim conservatively, often **tail-only**: do not trim more than **0.5 s from the head** or **1.0 s from the tail** unless that stretch is clearly frozen/inactive, and if mouth movement is unclear keep the full clip or at least **90%** of it. Use the waveform if one is visible. Record that trims are conservative and audio is pending; the human listen at Section 7d is the final audio check.
+**If audio is unverified** (you cannot hear playback, or mouth movement is unclear), trim conservatively, often **tail-only**: do not trim more than **0.5 s from the head** or **0.5 s from the tail** unless that stretch is clearly frozen/inactive, and if mouth movement is unclear keep the full clip or at least **90%** of it. Use the waveform if one is visible. Record that trims are conservative and audio is pending; the human listen at Section 7d is the final audio check. If the user reports clipped dialogue at the timeline gate, extend the tail back first and recheck before regenerating that shot.
 
 **Set up the scale first:** click **Zoom in** 1 or 2 times so each clip is wide enough to drag precisely. Each Zoom in doubles the scale, so **measure it**: read one clip's width in pixels and divide by its player duration (remember a nominal 5 s clip may measure about 4.7–5 s on the timeline). Write that number down as **P** px per second; 0.1 s = P ÷ 10 px. Measure again if you change the zoom. Each **Step forward/backward** press moves the playhead about 0.1 s. You can also click the ruler to jump the playhead, or focus the playhead handle and press Arrow Left/Right (1 px per press).
 
@@ -139,7 +139,8 @@ Report only what you actually saw on screen: never write a download link, durati
 | Deleted the wrong piece, or a whole track vanished | Click **Undo** in the timeline toolbar right away, then redo the step. |
 | Gaps between clips after trimming | Click the track's **Auto Align Clips** (`+\|+`). |
 | Delete key does nothing on a clip | Expected. Right-click the timeline clip → **Delete**. |
-| Mouth movement unclear, or you cannot hear playback | Trim conservatively (often tail-only; max 0.5 s head / 1.0 s tail unless clearly frozen; keep full clip or at least 90% if unclear). Use the waveform if visible. Mark audio pending for the human gate. |
+| Mouth movement unclear, or you cannot hear playback | Trim conservatively (often tail-only; max 0.5 s head / 0.5 s tail unless clearly frozen; keep full clip or at least 90% if unclear). Use the waveform if visible. Mark audio pending for the human gate. |
+| Dialogue clipped at a clip end, or a word is cut off at the timeline gate | Extend the tail back first, recheck that clip, and only regenerate as a new take if the dialogue is still clipped after the tail is restored. Do not trim dialogue to hit an exact total. |
 | Login page or verification step | Update the ledger, then ask the user to take over the browser: "Please take over the browser, sign in to VideoExpress (and finish any verification), then hand control back and reply 'done'." A cloud browser has its own session, so they may need to sign in inside it even if they are signed in elsewhere. When control returns, re-read the page and continue exactly where you stopped. Never ask for passwords or codes in chat. |
 | Terms of Service dialog (first use), or a Consistent Character disclaimer | Never accept these yourself. Say: "VideoExpress is showing a one-time Terms screen. Please take over the browser, read and accept it yourself, then hand control back and reply 'done'." Re-read the page after control returns, then continue. |
 | Your platform or VideoExpress asks for a confirmation, security check or takeover | Respect it. Pause only that action, tell the user in one line what is needed, and resume from the latest checkpoint once it is done. Routine steps inside the plan need no approval. Never accept legal terms, buy credits, upgrade, change billing or turn on public sharing for the user. |
@@ -157,12 +158,12 @@ Report only what you actually saw on screen: never write a download link, durati
 | Browser tab crashed or handle went stale | Open https://app.videoexpress.ai/ again (or switch to the existing tab). Finished clips are safe in My AI Videos, so resume at the next unfinished step. |
 | Extension/debugging banner visible | Privacy concern: keep browser work to the needed VideoExpress/playbook/reference tabs, do not open unrelated content, and continue. Mention it only if it blocks or exposes something. |
 | Your browser tool will not start at all | Retry it once. In ChatGPT, show the Full access NOTE from Section 1 and wait for "done". If your environment offers a different browser tool (built-in browser, cloud browser, connected Chrome), use that. Do not try to fix it with code or a terminal. If no browser tool works even with Full access on, reply with one line: "My browser tool didn't start, which is an issue with this chat's environment, not VideoExpress. Restart the app and start a new chat with Full access on and a browser it can operate, and I'll go straight to production." Before stopping, give the user the script and all prompts so nothing is lost. |
-| You feel the urge to audit, verify a model name, estimate cost or ask for creative approval | Don't. Go to the next production step. Recording repair time/cost the app shows, and pausing at the human timeline gate, are production steps, not audits. |
+| You feel the urge to audit, verify a model name, estimate cost or ask for creative approval beyond the script gate | Don't. Go to the next production step. Recording repair time/cost the app shows, and pausing at the script gate and the human timeline gate, are production steps, not audits. |
 
 Your goal is a story-complete, saved and exported 9:16 mini drama whose checks are honestly reported: visually checked, caption-clean, audio-checked by a human listen, and export metadata verified or plainly marked partly verified. Plans, audits and reports are not the goal.
 
-END OF PLAYBOOK — Realistic Mini Dramas — v1.3.0 — Sections 0–9 complete.
+END OF PLAYBOOK — Realistic Mini Dramas — v1.4.0 — Sections 0–9 complete.
 
 ---
 
-END OF PART 4 OF 4 — Realistic Mini Dramas — v1.3.0
+END OF PART 4 OF 4 — Realistic Mini Dramas — v1.4.0
