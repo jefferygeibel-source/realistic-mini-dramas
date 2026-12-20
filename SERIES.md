@@ -18,6 +18,7 @@ This is the companion file to PLAYBOOK.md for a series of 5-10 episodes. Load it
 - Recurring props: one prop description with real-world scale and hand relationship, who normally holds or keeps it, and where it lives between episodes.
 - Recurring places: one fixed place description for each returning location, including layout, key furniture or objects, light and time-of-day default.
 - Relationships at the start of the series, the running series thread, and anything that must never change.
+- Permanent portraits: lock each recurring character's clean-background portrait once, before Episode 1 or before their first episode. Corrective portrait rounds for identity/framing failures happen before the lock. Record the portrait take name, image ID if shown, and how to find the tile in My AI Images. Reuse the same saved portraits as Consistent Character references in every episode. Never regenerate a locked series portrait mid-series to improve it; a replacement is a logged change I approve, with a new take number. If a portrait will not save, the playbook's existing fallback still applies.
 
 ## Continuity log (update after each episode)
 
@@ -31,7 +32,7 @@ After each episode, record: episode number and title, story outcome, relationshi
 - Reuse recurring cast, voice, prop and place lines exactly from the Series Bible. A new recurring character, prop or place is added to the bible before generation and shown in that episode script gate card.
 - Track recurring prop holder and place state at the start and end of every shot, the same way the playbook tracks props inside one video.
 - Wardrobe returns to the signature look at the start of the next episode unless the continuity log records an approved change.
-- Naming: use the series prefix plus the episode number in take names, for example **LK2-S01-01** for series LK, episode 2, shot 1, take 1. Never reuse take numbers inside an episode. If a portrait from an earlier episode is reused, record its exact earlier take name in the ledger.
+- Naming: use the series prefix plus the episode number in take names, for example **MG-E03-S02-01**, meaning series MG, episode 3, shot 2, take 1. Never reuse take numbers inside an episode. If a portrait from an earlier episode is reused, record its exact earlier take name in the ledger.
 - Checkpoints and resume blocks for a series episode include the Series Bible and continuity log, not only the current episode script.
 - At the human timeline gate, the user is the final judge of identity, voice, story, prop and place consistency with earlier episodes, as well as audio.
 
