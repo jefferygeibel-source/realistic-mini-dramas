@@ -2,12 +2,12 @@
 
 > A midnight courier delivers a package with her own name on it. The man who opens the door says she was never meant to. Then the doorman comes upstairs.
 
-**Workflow version:** v1.3.0 (2026-12-19) · **Mode:** dialogue default ·
+**Workflow version:** v1.4.0 (2026-12-19) · **Mode:** dialogue default ·
 **Repo:** https://github.com/jefferygeibel-source/realistic-mini-dramas ·
 **Playbook:** https://raw.githubusercontent.com/jefferygeibel-source/realistic-mini-dramas/main/PLAYBOOK.md
 
 This pack models the current default: a 45-second dialogue drama in **9 shots**
-(the usual range is 7–9), with most clips kept around 5–7 seconds after trimming.
+(the usual range is 7-10 for a 45-60 second drama, using the shortest length in that range that fits the story), with most clips kept around 5–7 seconds after trimming.
 It is not a fast-cut pack. Do not cut dialogue down just to hit 45.0 s exactly;
 if a performed line needs more room, keep the room and let the total move, or
 rework the story before generation.
@@ -24,7 +24,7 @@ rework the story before generation.
 
 A revelation or tease alone would not pass this gate. If, at the timeline gate,
 the assembled cut no longer shows the decision and changed state, do not export
-it as a finished drama.
+it as a finished drama. Clarity test: a first-time viewer can tell who wants what, what blocks them, and what changed by the end. Show the Section 2a script gate card and wait for approval or edits before generating, unless it was waived. If a Series/episode is given, read `SERIES.md` in the repo and follow it.
 
 ## Settings (verified Realistic setup)
 
@@ -376,12 +376,12 @@ only the human listen clears audio.
 0.4–0.6 s before the first mouth movement or speech, end 0.8–1.2 s after the
 mouth closes or speech ends, up to 1.5 s for a reaction. If audio is
 unverified, trim conservatively — often tail-only; do not trim more than 0.5 s
-from the head or 1.0 s from the tail unless that part is clearly frozen or
+from the head or 0.5 s from the tail unless that part is clearly frozen or
 inactive, and if mouth movement is unclear keep the full clip or at least 90%
 of it. Use the waveform if one is visible. There is no routine
 file-download audio analysis; clip-by-clip listening is for first voice
 establishment, risky lines, repairs, and mouth concerns. The human ear is the
-final audio check at the timeline gate before export.
+final audio check at the timeline gate before export. If any dialogue gets clipped, restore that clip's handles and trim again more conservatively.
 
 ## Timeline gate and export
 
@@ -398,7 +398,7 @@ At the timeline gate, the human watches and listens from 0:00: story still
 complete (setup, conflict, twist, decision, visible payoff), voices consistent
 and natural, exact dialogue, no clipped speech, no gaps or frozen holds,
 identity and prop scale holding at start/mid/end. Pause here for the human;
-also pause only for sign-in, verification, Terms, or payment — never ask for
+also pause only for sign-in, verification, Terms, payment, or script gate approval — never ask for
 passwords or codes, never accept terms or buy credits on the user's behalf. If
 the user explicitly says to export without listening, export and report audio
 as pending.
@@ -416,6 +416,8 @@ checked.
 Keep these statuses separate; do not call the piece fully finished while any
 of them is unverified:
 
+- Story gate / clarity test / script gate: passed / passed / approved or waived
+- Series/episode and Series Bible / continuity log updated: yes/no/not a series
 - Pipeline complete: yes/no
 - Visually checked (identity, prop scale, continuity, start/mid/end): yes/no
 - Caption-clean (every spoken clip text-checked): yes/no
