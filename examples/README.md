@@ -1,6 +1,6 @@
 # Example packs
 
-**Workflow version:** v1.3.0 (2026-12-19) ·
+**Workflow version:** v1.4.0 (2026-12-19) ·
 **Repo:** https://github.com/jefferygeibel-source/realistic-mini-dramas ·
 **Playbook:** https://raw.githubusercontent.com/jefferygeibel-source/realistic-mini-dramas/main/PLAYBOOK.md
 
@@ -14,8 +14,8 @@ the same pack can be run through any of the supported browser-agent routes
 
 There are two pacing modes, and the packs are labeled by mode:
 
-- **Dialogue default** (the Realistic pack): a 45 s drama in about **7–9
-  shots**. Dialogue clips generate at 5–9 s, about 1 s longer than the intended
+- **Dialogue default** (the Realistic pack): a 45-60 s drama in about **7-10
+  shots**, using the shortest length in that range that fits the story. Dialogue clips generate at 5–9 s, about 1 s longer than the intended
   keep, and usually stay around 5–7 s after trimming. Lines are concise, one
   idea, usually no more than about 12 words, with a minimum kept-duration floor
   of `words / 2.5 + 1.3 s` (rounded up). This is the mode to imitate for a
@@ -38,7 +38,7 @@ There are two pacing modes, and the packs are labeled by mode:
   or decision, resolution/payoff. A revelation or tease alone is not a complete
   mini drama; a fuller drama shows a visible changed state or action plus a
   dialogue payoff. Each pack carries its own story-gate map. If the story fails
-  at the timeline gate, it is not exported as finished.
+  at the timeline gate, it is not exported as finished. Clarity test: a first-time viewer can tell who wants what, what blocks them, and what changed by the end. Show the Section 2a script gate card and wait for approval or edits before generating, unless it was waived. If a Series/episode is given, read `SERIES.md` in the repo and follow it.
 - **Naming.** Project prefix plus take names (`LD-S02-01`, `DJ-C01-02`,
   `HL-S07-03`). Every new render or repair — regeneration, Redesign, Fix
   Subtitles — gets the next take number, never reused. Record source take → new
@@ -83,11 +83,11 @@ There are two pacing modes, and the packs are labeled by mode:
 - **Trimming and audio.** Handles: start 0.4–0.6 s before first mouth
   movement/speech; end 0.8–1.2 s after the mouth closes, up to 1.5 s for a
   reaction. If audio is unverified, trim conservatively (often tail-only; no
-  more than 0.5 s head or 1.0 s tail unless clearly frozen/inactive; unclear
+  more than 0.5 s head or 0.5 s tail unless clearly frozen/inactive; unclear
   mouth movement means keep the full clip or at least 90%). Use the waveform if
   visible. Clip-by-clip listening is for first voice establishment, risky
   lines, repairs, and mouth concerns; the human ear at the timeline gate is the
-  final audio check. No routine file-download audio analysis.
+  final audio check. No routine file-download audio analysis. If any dialogue gets clipped, restore that clip's handles and trim again more conservatively.
 - **Gallery and settings.** The public gallery must never be checked; verify it
   is OFF before every Create Video. The Realistic pack lists the full verified
   Realistic settings; the 2D/3D packs keep their style routing.
@@ -98,12 +98,12 @@ There are two pacing modes, and the packs are labeled by mode:
 
 ## How to use them
 
-- **The AI producer** can imitate these for quality and density: story-gate map
-  first, hook in S01, one idea per line, fixed voice traits repeated verbatim,
+- **The AI producer** can imitate these for quality and density: story-gate and clarity-test map
+  first, script gate approval unless waived, hook in S01, one idea per line, fixed voice traits repeated verbatim,
   prop and camera plans, fresh-start default, and a payoff that changes the
   visible state. The workflow does not require reading these files.
 - **A person** can paste a pack into VideoExpress shot by shot, field for field:
-  1. Confirm the story gate map still holds for the version being made.
+  1. Confirm the story gate and clarity test still hold for the version being made, and get script gate approval before generating unless it was waived.
   2. Make the character portraits and save each with **Save Image** (floppy icon
      on hover; it lands in My AI Images; **+ Consistent Character** only if Save
      Image is missing). In each shot, tick **Use Consistent Character** and put
@@ -123,7 +123,7 @@ There are two pacing modes, and the packs are labeled by mode:
      hosted in **My Videos** for up to 50 days; that listing may not show
      dimensions, duration, or a download URL, so export metadata is partly
      verified unless separately checked.
-- **New stories:** keep the structure — story gate, bibles, camera plan, mode
+- **New stories:** keep the structure — story gate, clarity test, script gate, bibles, camera plan, mode
   math — then swap the characters, locations, and beats. Pick the mode first:
   dialogue default for talking dramas, fast-cut only when the lines really are
   a few words each.
