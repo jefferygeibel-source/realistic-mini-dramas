@@ -1,15 +1,15 @@
 # Realistic Mini Dramas
 
-**Version v1.3.0 — 2026-12-19**
+**Version v1.4.0 — 2026-12-19**
 
-A browser-agent workflow for making a complete vertical 9:16 mini drama in [VideoExpress](https://app.videoexpress.ai/): story, consistent characters, shot images, dialogue video, timeline edit, conservative trim, save, and export.
+A browser-agent workflow for making a complete vertical 9:16 mini drama in [VideoExpress](https://app.videoexpress.ai/): story gate, clarity test, script gate approval, consistent characters, shot images, dialogue video, timeline edit, conservative trim, save, and export.
 
 Canonical repository: https://github.com/jefferygeibel-source/realistic-mini-dramas
 
 Full playbook (raw, no login needed):
 https://raw.githubusercontent.com/jefferygeibel-source/realistic-mini-dramas/main/PLAYBOOK.md
 
-This is a prompt package, not software to install. You give a browser-capable AI assistant a topic and style; it reads `PLAYBOOK.md` and does the production work in VideoExpress in the browser. You stay in control of sign-in, verification, Terms, payment, and the final timeline listen.
+This is a prompt package, not software to install. You give a browser-capable AI assistant a topic and style; it reads `PLAYBOOK.md` and does the production work in VideoExpress in the browser. You stay in control of sign-in, verification, Terms, payment, the script gate approval, and the final timeline listen.
 
 > **Credits are not assumed to be unlimited.** Generation and repairs use your VideoExpress credits. The workflow is designed to avoid wasteful re-renders, and the agent should record repair time and cost when VideoExpress shows them. Check your own balance and plan before a full run; a short TEST run is the safer first step on any route that offers one.
 
@@ -31,7 +31,7 @@ Keep browser work to the tabs the task needs. A browser extension or debugging b
 1. Read [`CHATGPT_SETUP.md`](CHATGPT_SETUP.md) first — on the desktop app, **Full access** must be enabled and selected for the chat or ChatGPT's browser automation may not start.
 2. Pick **Work** where Chat and Work are separate tabs, open the built-in browser (desktop) or use the cloud browser (web), and sign in to VideoExpress yourself when asked to take over.
 3. Paste the short prompt from [`SYSTEM_PROMPT.md`](SYSTEM_PROMPT.md) (everything between its COPY markers). It loads the full playbook from the canonical raw link above.
-4. Answer the intake question: topic and style, plus an optional reference video and length. "Surprise me" and "give me ideas" are both acceptable answers.
+4. Answer the intake question: topic and style, plus an optional reference video, a length if you do not want the default 45-60 seconds, and a Series/episode if this is a series. "Surprise me" and "give me ideas" are both acceptable answers.
 
 A ChatGPT Project can hold `PLAYBOOK.md` as a Project source for repeat productions; see `CHATGPT_SETUP.md` for the short Project loader.
 
@@ -40,26 +40,26 @@ A ChatGPT Project can hold `PLAYBOOK.md` as a Project source for repeat producti
 - **Claude:** use Claude in Chrome or the Claude desktop app's built-in browser, paste the short prompt from `SYSTEM_PROMPT.md`, and sign in to VideoExpress yourself. If this repository is open in the session, [`CLAUDE.md`](CLAUDE.md) points Claude at the playbook and the browser-only rules.
 - **Codex:** open this repository in a Codex session that has browser control and ask: `Follow PLAYBOOK.md and make my mini drama.` [`AGENTS.md`](AGENTS.md) loads on its own and tells Codex to read the instructions and do everything in the browser, never run commands.
 
-Whichever route you use, the agent should pause only for sign-in, verification, a Terms screen, payment, or your timeline listen before export. It must never ask for your password or codes, accept terms for you, buy credits, or turn on public sharing.
+Whichever route you use, the agent should pause only for sign-in, verification, a Terms screen, payment, your script gate approval, or your timeline listen before export. It must never ask for your password or codes, accept terms for you, buy credits, or turn on public sharing.
 
 ## How it works
 
 | Stage | What happens | Gate before moving on |
 |---|---|---|
-| 1. Intake | Topic, style, optional reference and length. Defaults: Realistic, about 45 seconds, one 9:16 video. | — |
-| 2. Story gate | The agent writes setup, a conflict/problem with stakes, a twist or decision, and a resolution/payoff before generating anything. A revelation or tease alone is not a complete mini drama. | All four beats present. A short test may end on a realization line; a fuller drama should show a visible changed state or action plus a dialogue payoff. |
-| 3. Script and pacing | Dialogue clips are generated at 5–9s and usually kept at about 5–7s after trim. A 45s dialogue drama is usually **7–9 shots**. Lines are concise, one idea each, usually no more than about 12 words unless the duration math supports more. | Minimum kept duration floor = words ÷ 2.5 + 1.3s, rounded up. The floor is a floor, not a target — do not pad with frozen frames. |
+| 1. Intake | Topic, style, Series/episode if this is a series, optional reference and length. Defaults: Realistic, 45-60 seconds using the shortest length in that range that fits the story, one 9:16 video. | — |
+| 2. Story gate | The agent writes setup, a conflict/problem with stakes, a twist or decision, and a resolution/payoff before generating anything. It also runs the clarity test: a first-time viewer can tell who wants what, what blocks them, and what changed by the end. Then it shows you the Section 2a script gate card and waits for your approval or edits before generating, unless you waived it. A revelation or tease alone is not a complete mini drama. | All four beats present, clarity test passed, and script approved or waived. A short test may end on a realization line; a fuller drama should show a visible changed state or action plus a dialogue payoff. |
+| 3. Script and pacing | Dialogue clips are generated at 5–9s and usually kept at about 5–7s after trim. A 45-60s dialogue drama is usually **7-10 shots**, using the shortest length in that range that fits the story. Lines are concise, one idea each, usually no more than about 12 words unless the duration math supports more. | Minimum kept duration floor = words ÷ 2.5 + 1.3s, rounded up. The floor is a floor, not a target — do not pad with frozen frames. |
 | 4. Characters | A Character Bible records identity anchors and a voice bible for each character. Portraits are made on a clean, plain, neutral background with even, good lighting and clear face, hair, and wardrobe. | Skin tone, age, hair, and wardrobe are hard identity gates; you are the final identity judge. |
 | 5. Props and camera plan | Important props get a prop bible (one prop, real-world scale and hand relationship, holder at start/end, progression, end-state visibility). Camera continuity is planned before generation: shot scale, angle, eyeline, screen direction, transition intent. | Prop scale checked at start/mid/end; matched continuity is the default. |
 | 6. Shot generation | Fresh generated start image plus consistent portraits is the identity-safer default. Chaining from a saved last frame is conditional (see below). Video prompts end with only **"No music."** and do not mention captions, subtitles, or on-screen text. | Public gallery verified **OFF** before every Create Video. Every spoken clip is text-checked. |
 | 7. Caption check and repair | Every spoken clip is scrubbed in full, or checked at start/mid/end plus the junction, including props, paper, and signs for readable writing. | Repair ladder per shot (below); a clip is not accepted on a thumbnail glance. |
-| 8. Timeline and trim | Clips are assembled in order, then trimmed conservatively around speech — never cut dialogue just to hit an exact total runtime. | Handles: start 0.4–0.6s before first mouth movement/speech; end 0.8–1.2s after the mouth closes or last speech, up to 1.5s for a reaction. |
+| 8. Timeline and trim | Clips are assembled in order, then trimmed conservatively around speech — never cut dialogue just to hit an exact total runtime. | Handles: start 0.4–0.6s before first mouth movement/speech; end 0.8–1.2s after the mouth closes or last speech, up to 1.5s for a reaction. If audio is unverified, trim no more than 0.5s from the head or 0.5s from the tail unless that part is clearly frozen or inactive. If any dialogue gets clipped, restore that clip's handles and trim again more conservatively. |
 | 9. Human timeline gate | You listen to the assembled timeline. Your ear is the final audio check for dialogue completeness, voice consistency, and lip sync. | If the story fails here, do not export it as finished. If you explicitly say to export without listening, the result is reported as audio pending. |
 | 10. Save and export | Save (named on first save), then Export **High / FullHD / MP4**. | Status is reported in separate parts (below), not as one blanket "done." |
 
 ### Pacing in plain terms
 
-Generate each dialogue clip about 1s longer than the duration you intend to keep; do not over-lengthen it into a reaction hold. Fifteen shots is a separate fast-cut mode that needs much shorter lines — it is not the shape of a normal 45s dialogue drama. If audio is unverified, trim conservatively, often tail-only: do not trim more than 0.5s from the head or 1.0s from the tail unless that part is clearly frozen or inactive, and if mouth movement is unclear keep the full clip or at least 90% of it. Use the waveform if one is visible. Clip-by-clip audio checks are reserved for first voice establishment, risky lines, repairs, and mouth concerns; there is no routine file-download audio analysis.
+Generate each dialogue clip about 1s longer than the duration you intend to keep; do not over-lengthen it into a reaction hold. Fifteen shots is a separate fast-cut mode that needs much shorter lines — it is not the shape of a normal 45-60s dialogue drama. If audio is unverified, trim conservatively, often tail-only: do not trim more than 0.5s from the head or 0.5s from the tail unless that part is clearly frozen or inactive, and if mouth movement is unclear keep the full clip or at least 90% of it. Use the waveform if one is visible. If any dialogue gets clipped, restore that clip's handles and trim again more conservatively. Clip-by-clip audio checks are reserved for first voice establishment, risky lines, repairs, and mouth concerns; there is no routine file-download audio analysis.
 
 ### Why the video prompt never mentions captions
 
@@ -86,13 +86,14 @@ A few interface facts that save confusion: portrait Create Image may return 1 im
 
 ### Honest status reporting
 
-"Finished" is reported in separate parts: pipeline complete, visually checked, caption-clean, audio-checked, and export metadata verified. If any part is unverified, the video is not called fully finished. An agent may mark a clip visually accepted while audio is still pending until you listen. Checkpoints include the selected takes, source → new repair history, that status separation, the next step, and enough resume information to continue in a new session.
+"Finished" is reported in separate parts: pipeline complete, visually checked, caption-clean, audio-checked, and export metadata verified. If any part is unverified, the video is not called fully finished. An agent may mark a clip visually accepted while audio is still pending until you listen. Checkpoints include story gate, script gate, Series/episode and the Series Bible and continuity log if this is a series, selected takes, source → new repair history, that status separation, the next step, and enough resume information to continue in a new session.
 
 ## Files in this repo
 
 | File | What it is |
 |---|---|
 | [`PLAYBOOK.md`](PLAYBOOK.md) | The full instructions (Sections 0–9) the agent follows. Also available as four part files under `playbook/` if the full page loads cut off; check for the END OF PLAYBOOK marker. |
+| [`SERIES.md`](SERIES.md) | Series productions: 5-10 episode planning, Series Bible, continuity log, and per-episode script gate. |
 | [`MUSE_PROMPT.md`](MUSE_PROMPT.md) | The Muse paste prompt: TEST/FULL modes, browser-tab privacy, usage saving, approvals, checkpoint/resume. |
 | [`SYSTEM_PROMPT.md`](SYSTEM_PROMPT.md) | The short paste prompt for ChatGPT, Claude, and Codex routes; it loads `PLAYBOOK.md` from GitHub. |
 | [`PROMPT_COMPACT.md`](PROMPT_COMPACT.md) | A compact standalone version of the workflow, as a backup when GitHub is unreachable or as a Project file. |
@@ -135,4 +136,4 @@ What is still only partly verified: export metadata. A My Videos listing may sho
 
 ---
 
-Realistic Mini Dramas v1.3.0 (2026-12-19) · https://github.com/jefferygeibel-source/realistic-mini-dramas
+Realistic Mini Dramas v1.4.0 (2026-12-19) · https://github.com/jefferygeibel-source/realistic-mini-dramas
