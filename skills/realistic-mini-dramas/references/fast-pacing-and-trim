@@ -1,12 +1,12 @@
 # Fast Pacing and Trim
 
-**Realistic Mini Dramas v1.3.0 — 2026-12-19**
+**Realistic Mini Dramas v1.4.0 — 2026-12-19**
 
 Canonical repository: https://github.com/jefferygeibel-source/realistic-mini-dramas
 
 Raw playbook: https://raw.githubusercontent.com/jefferygeibel-source/realistic-mini-dramas/main/PLAYBOOK.md
 
-Pacing is where mini dramas either move or sag. This reference covers how long dialogue shots should be, how to plan a 45-second drama, how to trim without cutting speech, and how the caption check, repair ladder, and human timeline gate fit the edit. It reflects live test Runs 1–4 on 2026-12-19.
+Pacing is where mini dramas either move or sag. This reference covers how long dialogue shots should be, how to plan a 45-60 second drama using the shortest length in that range that fits the story, how to trim without cutting speech, and how the caption check, repair ladder, and human timeline gate fit the edit. It reflects live test Runs 1–4 on 2026-12-19.
 
 Companion files: [SKILL.md](../SKILL.md) for the full workflow and [videoexpress-ui-map.md](videoexpress-ui-map.md) for controls and menus.
 
@@ -14,7 +14,7 @@ Companion files: [SKILL.md](../SKILL.md) for the full workflow and [videoexpress
 
 - Dialogue clips **generate at 5–9 seconds** and usually **keep about 5–7 seconds** after trim.
 - Generate about **1 second longer** than the intended kept duration, so the trim has material to work with. Do not over-lengthen into a reaction hold; extra seconds at generation become frozen or drifting seconds at the end of the clip.
-- A **45-second dialogue drama is usually 7–9 shots**. That is the default planning shape.
+- A **45-60 second dialogue drama is usually 7-10 shots**, using the shortest length in that range that fits the story. That is the default planning shape.
 - Lines stay concise and to one idea, usually **no more than about 12 words** unless the duration math below supports a longer line.
 
 ### Duration floor
@@ -39,9 +39,9 @@ The 1.3s covers the natural handles around the speech. The floor is a **minimum,
 
 Worked check: a 12-word line needs at least 7s kept, so generate about 8s. A 7-word line needs at least 5s kept, so generate about 6s. If a line's floor pushes the generation past 9s, shorten the line or split the idea across two shots rather than stretching one clip.
 
-## Worked example: 45 seconds, eight dialogue shots
+## Worked example: 45 seconds at the short end, eight dialogue shots
 
-Story gate first: setup — a sister confronts her brother over their grandmother's pocket watch; conflict — he pawned it, and it may be gone for good; twist and decision — the money went to the hospital bill and rent, so she offers her own ring to redeem it; resolution — the watch is back in her palm, a visible changed state, with the payoff line. A revelation alone would not be enough; the recovered watch is the payoff the audience can see.
+Story gate first: setup — a sister confronts her brother over their grandmother's pocket watch; conflict — he pawned it, and it may be gone for good; twist and decision — the money went to the hospital bill and rent, so she offers her own ring to redeem it; resolution — the watch is back in her palm, a visible changed state, with the payoff line. A revelation alone would not be enough; the recovered watch is the payoff the audience can see. It also passes the clarity test: a first-time viewer can tell who wants what, what blocks them, and what changed by the end. The Section 2a script gate card is then shown to the user for approval or edits before generation, unless they waived it. 
 
 The prop is in the Prop Bible as a palm-sized pocket watch held in one hand, with the holder tracked per shot and its scale checked at start, middle, and end.
 
@@ -61,11 +61,11 @@ Notes on the example:
 
 - Every kept duration is at or above its floor, and the two 6s keeps on 5s floors are bought with a visible action or reaction, not padding.
 - Generation runs about 1s over the keep on every shot, inside the 5–9s dialogue range.
-- The total lands on 45s because the lines were planned to it. In a real edit, if the performances run slightly long, the drama runs slightly long — see the trim rules. The total is a planning target, never a reason to cut speech.
+- The total lands on 45s, the short end of the default 45-60s range, because the lines were planned to it; a story that needs more room plans toward 60s instead of squeezing the lines. In a real edit, if the performances run slightly long, the drama runs slightly long — see the trim rules. The total is a planning target, never a reason to cut speech.
 
 ### Optional fast-cut mode
 
-Fifteen shots in 45 seconds is a different mode, chosen explicitly rather than by default. At about 3s kept per shot, the floor math leaves room for roughly 4-word lines, so fast-cut means much shorter lines, more non-dialogue beats, and reactions carried by cuts instead of holds. If the story needs full spoken lines, it is not a fast-cut story; plan 7–9 shots instead. The caption check, identity gates, handles, and timeline gate apply unchanged in either mode.
+Fifteen shots in 45-60 seconds is a different mode, chosen explicitly rather than by default. At about 3s kept per shot, the floor math leaves room for roughly 4-word lines, so fast-cut means much shorter lines, more non-dialogue beats, and reactions carried by cuts instead of holds. If the story needs full spoken lines, it is not a fast-cut story; plan 7–10 shots instead. The caption check, identity gates, handles, and timeline gate apply unchanged in either mode.
 
 ## Trimming: handles, not amputation
 
@@ -80,9 +80,10 @@ Trimming removes dead air. It never removes dialogue, and it is never used to fo
 **When audio is unverified, trim conservatively.** This is the normal state during assembly, because the human listen happens at the timeline gate:
 
 - Prefer **tail-only** trims.
-- Do not trim more than **0.5s from the head** or **1.0s from the tail** unless that material is clearly frozen or inactive.
+- Do not trim more than **0.5s from the head** or **0.5s from the tail** unless that material is clearly frozen or inactive.
 - If mouth movement is unclear, keep the **full clip or at least 90%** of it.
 - Use the **waveform if one is visible** in the editor to place cuts; do not download files for routine audio analysis.
+- If any dialogue gets clipped, restore that clip's handles and trim again more conservatively.
 
 **Measurement cautions:** timeline clips may measure about 4.7–5s for a 5-second generation, and the library tooltip duration may be inconsistent. Trust the player duration. Small differences between planned, generated, and timeline lengths are normal and are not a reason to re-trim speech.
 
@@ -122,4 +123,4 @@ Bookkeeping for every repair:
 
 Keep these statuses separate in checkpoints and the final report: **pipeline complete**, **visually checked**, **caption-clean**, **audio-checked**, and **export metadata verified**. A tight trim and a clean caption check do not make a drama audio-checked, and an export listing that shows format and size but not dimensions, duration, or a download URL leaves export metadata partly verified unless separately checked. Exports are hosted for up to 50 days.
 
-A checkpoint after assembly and trim includes the selected takes, source → new take repairs, the five statuses, the project/export version, the next step, and resume information, so another session can continue without re-deriving the edit.
+A checkpoint after assembly and trim includes story gate, script gate, Series/episode and the Series Bible and continuity log if this is a series, selected takes, source → new take repairs, the five statuses, the project/export version, the next step, and resume information, so another session can continue without re-deriving the edit.
