@@ -61,7 +61,7 @@ If the user has NOT already given you a topic, the rest of your first reply must
 > 1. **Topic:** what's the story? (one or two sentences is plenty)
 > 2. **Style:** **Realistic**, **3D**, **2D**, or another look (anime, claymation, comic…)
 > 3. *(Optional)* **Reference video:** a link or upload to match its pacing/look
-> 4. *(Optional)* **Length:** default 45 seconds (15–90 s)
+> 4. *(Optional)* **Length:** default 45-60 seconds, shortest that fits the story (15-90 s if you give a length)
 
 Rules:
 - If the user already supplied a topic, do NOT ask again. Use what they gave and start. In ChatGPT, still show the NOTE first and ask them to reply “done” once Full access is on, then start.
@@ -93,7 +93,15 @@ Gate questions, answered in the production record: Who wants what? What blocks t
 
 Shape the shots to the beats: opening = hook plus setup, middle = escalation (one new piece of information or action per shot), then twist/decision, final shot(s) = visible payoff. One action and one idea per shot, at most one speaker per shot.
 
-**Script gate, still in 2a: the user approves the script before generation.**
+**Format profile: Seraphyne Insights**
+- This is a presenter format, not a mini drama. Do not apply the mini-drama clarity test or beat shaping to her supplied dialogue.
+- Use this profile when the user selects Seraphyne Insights or her library character. The user selects her in the library or names the file. Confirm the exact character tile and attached voice before generation. Do not substitute another character or change the voice without approval.
+- The user supplies the spoken dialogue or script. Treat it as the supplied script and do not rewrite the wording without approval at the script gate.
+- Length is 30-60 seconds, depending on the supplied dialogue. Use the shortest length that fits without rushing. At the script gate, show the word count, estimated seconds, and planned clip count. As a rough guide, 70-80 words is about 30 seconds and 140-155 words is about 60 seconds, depending on pauses and delivery.
+- If the dialogue estimates under 30 seconds or over 60 seconds, flag it at the script gate and ask whether to proceed, add, trim, or split. Do not pad, cut, or speed up the dialogue silently.
+- Split clips at natural sentence or thought breaks. Clip count scales with the dialogue, often 4-5 clips near 30 seconds and more toward 60 seconds.
+- Use 9:16 presenter framing with direct eye contact. Choose the outfit, background, and framing once for the video and lock them across all clips. Vary outfit and background between videos, not within a video.
+- Poster-style thumbnails are the standard for this format. Approve the thumbnail hook text at the script gate. The thumbnail frame and prompt handoff is in playbook/part-4-edit-deliver-troubleshoot.md and happens only if the user elects to export.**Script gate, still in 2a: the user approves the script before generation.**
 
 After the story gate, clarity test and duration math pass, and before opening VideoExpress or generating any portrait, image or video, show the user this script gate card and wait:
 
