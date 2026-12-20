@@ -1,9 +1,18 @@
 # Changelog
 
-Newest first. Older entries record what changed at the time. Where the 1.3.0 entry says a rule is superseded, follow 1.3.0 and the current `PLAYBOOK.md`, not the older entry.
+Newest first. Older entries record what changed at the time. Where the 1.4.0 entry says a rule is superseded, follow 1.4.0 and the current `PLAYBOOK.md`, not the older entry.
 
 Canonical repository: https://github.com/jefferygeibel-source/realistic-mini-dramas
 Raw playbook: https://raw.githubusercontent.com/jefferygeibel-source/realistic-mini-dramas/main/PLAYBOOK.md
+
+## 1.4.0 (2026-12-19): script gate, clarity test, series support, 45-60s default, and trim fix
+
+- **Script gate.** Before generating anything, the agent shows the user the Section 2a script gate card with every dialogue line and waits for approval or edits, unless the user explicitly waives the script gate for that production. After approval, routine creative and production steps need no approval.
+- **Clarity test.** A first-time viewer must be able to tell who wants what, what blocks them, and what changed by the end, from the visuals and dialogue alone. If it fails, rewrite the beat causing the confusion instead of adding exposition.
+- **Series support.** New `SERIES.md` covers 5-10 episode productions, with a Series Bible, a continuity log, and per-episode story, clarity, and script gates.
+- **Default length.** The default full drama is now 45-60 seconds, using the shortest length in that range that fits the story, usually 7-10 dialogue shots.
+- **Trim fix.** If audio is unverified, do not trim more than 0.5s from the head or 0.5s from the tail unless that part is clearly frozen or inactive. If any dialogue gets clipped, restore that clip's handles and trim again more conservatively.
+- **Checkpoints and pauses.** Checkpoints include story gate, script gate, and Series/episode with the Series Bible and continuity log if this is a series. Pause only for sign-in, verification, Terms, payment, the script gate approval, or the human timeline gate.
 
 ## 1.3.0 (2026-12-19): live Runs 1–4 — story, pacing, captions, identity, chaining, and the Muse route
 
